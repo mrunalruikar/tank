@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- 
+Tank Battle Game HTML Structure
+- Game UI: Health bar, lives, kills counter, boosters count
+- Canvas: Main game rendering area (800x600)
+- Controls info: Keyboard instructions for player
+- Game over screen: Victory/defeat modal overlay
+-->
+<body>
+    <!-- Main game container with dark theme styling -->
+    <div class="game-container">
+        <!-- Top UI bar with game statistics and title -->
+        <div class="game-ui">
+            <!-- Left side: Player health and lives -->
+            <div class="ui-left">
+                <div class="stat">
+                    <span class="label">Health:</span>
+                    <div class="health-bar">
+                        <div class="health-fill" id="healthFill"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="label">Lives:</span>
+                    <span id="lives">3</span>
+                </div>
+            </div>
+            <!-- Center: Game title -->
+            <div class="ui-center">
+                <h1>Tank Battle</h1>
+            </div>
+            <!-- Right side: Progress and collectibles -->
+            <div class="ui-right">
+                <div class="stat">
+                    <span class="label">Kills:</span>
+                    <span id="kills">0/10</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Health Boosters:</span>
+                    <span id="boosters">10</span>
+                </div>
+            </div>
+        </div>
+        <!-- Main game canvas for 2D rendering -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <!-- Control instructions for the player -->
+        <div class="controls">
+            <p><strong>Controls:</strong> Arrow keys to move, SPACE to shoot continuously</p>
+        </div>
+        <!-- Game over modal (hidden by default) -->
+        <div id="gameOverScreen" class="game-over hidden">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">Game Over</h2>
+                <p id="gameOverMessage"></p>
+                <button onclick="restartGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <!-- Main game logic and rendering -->
+    <script src="game.js"></script>
+</body>
+</html>

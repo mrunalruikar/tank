@@ -1,0 +1,188 @@
+/* 
+ * Tank Battle Game Stylesheet
+ * Provides dark theme UI with blue/red color scheme
+ * Responsive design for various screen sizes
+ */
+
+/* Global reset for consistent styling across browsers */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main body styling with gradient background */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+}
+
+/* Main game container with semi-transparent dark background */
+.game-container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Top UI bar layout with stats and title */
+.game-ui {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+/* Left and right UI sections for game stats */
+.ui-left, .ui-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 150px;
+}
+
+/* Game title styling with red color and shadow */
+.ui-center h1 {
+    color: #e74c3c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Individual stat display (health, lives, etc.) */
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* Stat labels with bold white text */
+.label {
+    font-weight: bold;
+    color: #ecf0f1;
+}
+
+/* Health bar container styling */
+.health-bar {
+    width: 100px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Animated health bar fill with gradient */
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e74c3c, #f39c12);
+    width: 100%;
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+/* Main game canvas styling */
+#gameCanvas {
+    border: 3px solid #34495e;
+    border-radius: 5px;
+    background: #2c3e50;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Control instructions panel */
+.controls {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Full-screen game over overlay */
+.game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Game over modal content box */
+.game-over-content {
+    text-align: center;
+    background: rgba(52, 73, 94, 0.9);
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #e74c3c;
+}
+
+/* Game over title styling */
+.game-over-content h2 {
+    color: #e74c3c;
+    margin-bottom: 20px;
+    font-size: 36px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Game over message text */
+.game-over-content p {
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+/* Play Again button styling */
+.game-over-content button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+/* Button hover effect */
+.game-over-content button:hover {
+    background: #c0392b;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive design for mobile and tablet devices */
+@media (max-width: 900px) {
+    .game-ui {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .ui-left, .ui-right {
+        flex-direction: row;
+        justify-content: center;
+        min-width: auto;
+    }
+    
+    #gameCanvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
